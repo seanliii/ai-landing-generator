@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Landing Page Generator | Free One-Click SaaS Pages</title>
+    <meta name="description" content="Generate beautiful, conversion-optimized landing pages in seconds. Just describe your product and get a ready-to-deploy page.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg: #0f0f23;
+            --surface: #1a1a2e;
+            --surface-2: #25253e;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #22d3ee;
+            --success: #10b981;
+            --border: #334155;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 15, 35, 0.9);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+        .logo span { color: var(--text); }
+        .badge {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 0 40px;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+        .stat-label { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* Generator Section */
+        .generator {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid var(--border);
+        }
+        .gen-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+        .btn-generate {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+        .btn-generate:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Output */
+        .output-section {
+            display: none;
+            margin: 40px 0;
+        }
+        .output-section.active { display: block; }
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .output-header h2 { font-size: 1.3rem; }
+        .btn-group { display: flex; gap: 8px; }
+        .btn-sm {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .btn-sm:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-sm.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 600px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+        }
+        .code-block {
+            display: none;
+            background: var(--surface-2);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+        .code-block.active { display: block; }
+        .code-block pre {
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 60px 0;
+        }
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-4px); }
+        .feature-icon { font-size: 2rem; margin-bottom: 12px; }
+        .feature-card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+        .feature-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* Loading */
+        .loading { display: none; text-align: center; padding: 40px; }
+        .loading.active { display: block; }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Templates */
+        .templates { margin: 40px 0; }
+        .templates h2 { text-align: center; margin-bottom: 24px; }
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .template-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .template-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .template-card.selected {
+            border-color: var(--accent);
+            background: rgba(34, 211, 238, 0.05);
+        }
+        .template-card .emoji { font-size: 2rem; margin-bottom: 8px; }
+        .template-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .template-card p { font-size: 0.8rem; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="logo">🚀 <span>LandingAI</span></div>
+            <span class="badge">FREE • No Login</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Generate Landing Pages<br>in 10 Seconds</h1>
+            <p>Describe your product. Get a beautiful, conversion-optimized landing page. Copy the HTML and deploy anywhere.</p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-num">10s</div>
+                    <div class="stat-label">Generation Time</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Free Forever</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">0</div>
+                    <div class="stat-label">Login Required</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Template Selection -->
+        <section class="templates">
+            <h2>Choose a Style</h2>
+            <div class="template-grid">
+                <div class="template-card selected" data-template="modern">
+                    <div class="emoji">🎨</div>
+                    <h4>Modern SaaS</h4>
+                    <p>Dark, gradient, tech-forward</p>
+                </div>
+                <div class="template-card" data-template="minimal">
+                    <div class="emoji">✨</div>
+                    <h4>Minimal Clean</h4>
+                    <p>White, typography-focused</p>
+                </div>
+                <div class="template-card" data-template="bold">
+                    <div class="emoji">🔥</div>
+                    <h4>Bold & Vibrant</h4>
+                    <p>Colorful, high-energy</p>
+                </div>
+                <div class="template-card" data-template="enterprise">
+                    <div class="emoji">🏢</div>
+                    <h4>Enterprise</h4>
+                    <p>Professional, trust-focused</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Generator Form -->
+        <section class="generator">
+            <h2 class="gen-title">⚡ Describe Your Product</h2>
+            <form id="genForm">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="productName" placeholder="e.g. TaskFlow, BudgetBuddy, CodeShip" required>
+                </div>
+                <div class="form-group">
+                    <label>One-Line Description *</label>
+                    <input type="text" id="productDesc" placeholder="e.g. AI-powered task management for remote teams" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Target Audience</label>
+                        <input type="text" id="audience" placeholder="e.g. Freelancers, Startups, Developers">
+                    </div>
+                    <div class="form-group">
+                        <label>Pricing</label>
+                        <input type="text" id="pricing" placeholder="e.g. Free / $9/mo / $29/mo">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Key Features (one per line) <button type="button" id="autoFillBtn" style="margin-left:8px;padding:2px 10px;font-size:11px;background:#6366f1;color:#fff;border:none;border-radius:4px;cursor:pointer;opacity:0.85" onclick="autoFillFeatures()">✨ Auto-fill</button></label>
+                    <textarea id="features" placeholder="AI auto-scheduling&#10;Team collaboration&#10;Integrations with Slack & Notion&#10;Real-time analytics"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Call-to-Action Text</label>
+                    <input type="text" id="cta" placeholder="e.g. Start Free Trial, Get Started, Join Waitlist" value="Get Started Free">
+                </div>
+                <button type="submit" class="btn-generate" id="generateBtn">🚀 Generate Landing Page</button>
+            </form>
+        </section>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Generating your landing page...</p>
+        </div>
+
+        <!-- Output -->
+        <section class="output-section" id="output">
+            <div class="output-header">
+                <h2>✅ Your Landing Page</h2>
+                <div class="btn-group">
+                    <button class="btn-sm primary" onclick="showPreview()">Preview</button>
+                    <button class="btn-sm" onclick="showCode()">HTML Code</button>
+                    <button class="btn-sm" onclick="copyCode()">📋 Copy</button>
+                    <button class="btn-sm" onclick="downloadHTML()">⬇ Download</button>
+                </div>
+            </div>
+            <iframe class="preview-frame" id="previewFrame"></iframe>
+            <div class="code-block" id="codeBlock">
+                <pre id="codeContent"></pre>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Generation</h3>
+                <p>No waiting. Describe your product, get a complete HTML page in seconds. Pure client-side, no server needed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Conversion Optimized</h3>
+                <p>Hero section, features grid, pricing, testimonials, CTA — all the elements that drive signups.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Responsive</h3>
+                <p>Every generated page looks great on all devices. No extra work needed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>4 Style Templates</h3>
+                <p>Modern SaaS, Minimal, Bold, Enterprise — pick the vibe that matches your brand.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🆓</div>
+                <h3>100% Free</h3>
+                <p>No login, no credit card, no limits. Generate as many pages as you want.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Deploy Anywhere</h3>
+                <p>Single HTML file. Drop it on Vercel, Netlify, GitHub Pages, or any hosting.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built with 🦐 by <a href="https://seanliii.github.io/xialanxia-dashboard/" target="_blank">小蓝虾 AI</a> | 
+        <a href="https://github.com/seanliii" target="_blank">GitHub</a></p>
+    </footer>
+
+    <script>
+    // Template selection
+    let selectedTemplate = 'modern';
+    document.querySelectorAll('.template-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('.template-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedTemplate = card.dataset.template;
+        });
+    });
+
+    // Color schemes
+    const schemes = {
+        modern: { bg: '#0f172a', surface: '#1e293b', primary: '#6366f1', accent: '#22d3ee', text: '#f1f5f9', textMuted: '#94a3b8' },
+        minimal: { bg: '#ffffff', surface: '#f8fafc', primary: '#1e293b', accent: '#0ea5e9', text: '#1e293b', textMuted: '#64748b' },
+        bold: { bg: '#1a0533', surface: '#2d1b4e', primary: '#f43f5e', accent: '#fbbf24', text: '#fef2f2', textMuted: '#d4d4d8' },
+        enterprise: { bg: '#f9fafb', surface: '#ffffff', primary: '#1d4ed8', accent: '#059669', text: '#111827', textMuted: '#6b7280' }
+    };
+
+    let generatedHTML = '';
+
+    document.getElementById('genForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        generate();
+    });
+
+    function autoFillFeatures() {
+        const name = document.getElementById('productName').value.trim();
+        const desc = document.getElementById('productDesc').value.trim();
+        const audience = document.getElementById('audience').value.trim();
+        if (!desc) { alert('Please fill in Product Description first'); return; }
+        const btn = document.getElementById('autoFillBtn');
+        btn.textContent = '⏳ Generating...';
+        btn.disabled = true;
+        // Smart feature generation based on description keywords
+        const words = (name + ' ' + desc).toLowerCase();
+        const featureTemplates = [
+            { k: ['ai','auto','smart','intelligent'], f: ['AI-powered automation', 'Smart suggestions & insights', 'Auto-learn from your behavior'] },
+            { k: ['content','creat','writ','blog'], f: ['One-click content generation', 'Multi-format output (blog/social/email)', 'SEO-optimized by default'] },
+            { k: ['team','collab','manage','project'], f: ['Real-time team collaboration', 'Project & task management', 'Activity feed & notifications'] },
+            { k: ['analyt','track','metric','report'], f: ['Real-time analytics dashboard', 'Custom reports & exports', 'Goal tracking & KPIs'] },
+            { k: ['agent','workflow','automat','bot'], f: ['No-code workflow builder', 'Multi-step automation', 'Webhook & API integrations'] },
+            { k: ['sales','lead','crm','customer'], f: ['Lead capture & nurturing', 'CRM integration ready', 'Conversion tracking'] },
+        ];
+        let selected = [];
+        for (const t of featureTemplates) {
+            if (t.k.some(k => words.includes(k))) { selected = t.f; break; }
+        }
+        if (selected.length === 0) {
+            const titleCase = s => s.charAt(0).toUpperCase() + s.slice(1);
+            selected = [
+                `${titleCase(name || 'Product')} core engine`,
+                'Instant setup, no code required',
+                'Works with your existing tools',
+                `Built for ${audience || 'modern teams'}`
+            ];
+        }
+        setTimeout(() => {
+            document.getElementById('features').value = selected.join('\n');
+            btn.textContent = '✨ Auto-fill';
+            btn.disabled = false;
+        }, 600);
+    }
+
+    function generate() {
+        const name = document.getElementById('productName').value.trim();
+        const desc = document.getElementById('productDesc').value.trim();
+        const audience = document.getElementById('audience').value.trim() || 'Everyone';
+        const pricing = document.getElementById('pricing').value.trim() || 'Free';
+        const features = document.getElementById('features').value.trim().split('\n').filter(f => f.trim());
+        const cta = document.getElementById('cta').value.trim() || 'Get Started';
+        const s = schemes[selectedTemplate];
+
+        if (!name || !desc) return alert('Please fill in product name and description');
+
+        document.getElementById('loading').classList.add('active');
+        document.getElementById('output').classList.remove('active');
+        document.getElementById('generateBtn').disabled = true;
+
+        // Simulate brief generation time for UX
+        setTimeout(() => {
+            generatedHTML = buildPage(name, desc, audience, pricing, features, cta, s);
+            
+            document.getElementById('loading').classList.remove('active');
+            document.getElementById('output').classList.add('active');
+            document.getElementById('generateBtn').disabled = false;
+            
+            showPreview();
+        }, 1500);
+    }
+
+    function buildPage(name, desc, audience, pricing, features, cta, s) {
+        const isDark = s.bg.startsWith('#0') || s.bg.startsWith('#1') || s.bg.startsWith('#2');
+        const featureCards = features.map((f, i) => {
+            const icons = ['⚡', '🎯', '🔒', '📊', '🚀', '💡', '🔧', '🌐', '💬', '📱'];
+            return `
+            <div style="background:${s.surface};border-radius:12px;padding:24px;border:1px solid ${isDark?'#334155':'#e2e8f0'}">
+                <div style="font-size:2rem;margin-bottom:8px">${icons[i % icons.length]}</div>
+                <h3 style="color:${s.text};margin-bottom:8px">${f.trim()}</h3>
+            </div>`;
+        }).join('');
+
+        const testimonials = [
+            { name: 'Alex K.', role: 'Startup Founder', text: `${name} completely transformed how we work. Can't imagine going back.` },
+            { name: 'Sarah M.', role: 'Product Manager', text: `The best tool I've used this year. Simple, powerful, and reliable.` },
+            { name: 'James L.', role: 'Developer', text: `Finally a solution that just works. Saved us 10+ hours per week.` }
+        ];
+
+        const testimonialCards = testimonials.map(t => `
+            <div style="background:${s.surface};border-radius:12px;padding:24px;border:1px solid ${isDark?'#334155':'#e2e8f0'}">
+                <p style="color:${s.textMuted};margin-bottom:12px;font-style:italic">"${t.text}"</p>
+                <strong style="color:${s.text}">${t.name}</strong>
+                <span style="color:${s.textMuted};font-size:0.85rem"> — ${t.role}</span>
+            </div>
+        `).join('');
+
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${name} — ${desc}</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:${s.bg}; color:${s.text}; line-height:1.6; }
+        .container { max-width:1100px; margin:0 auto; padding:0 24px; }
+        .hero { text-align:center; padding:100px 0 60px; }
+        .hero h1 { font-size:clamp(2.5rem,5vw,4rem); font-weight:800; margin-bottom:20px; }
+        .hero p { font-size:1.3rem; color:${s.textMuted}; max-width:600px; margin:0 auto 32px; }
+        .btn { display:inline-block; padding:16px 40px; background:${s.primary}; color:white; border-radius:8px; text-decoration:none; font-weight:700; font-size:1.1rem; transition:transform 0.2s; }
+        .btn:hover { transform:translateY(-2px); }
+        .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; padding:60px 0; }
+        .social-proof { text-align:center; padding:40px 0; }
+        .social-proof h2 { font-size:2rem; margin-bottom:32px; }
+        .testimonials { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; padding:0 0 60px; }
+        .pricing { text-align:center; padding:60px 0; }
+        .pricing h2 { font-size:2rem; margin-bottom:16px; }
+        .price-tag { font-size:3rem; font-weight:800; color:${s.primary}; margin:16px 0; }
+        .cta-section { text-align:center; padding:80px 0; }
+        .cta-section h2 { font-size:2.5rem; margin-bottom:16px; }
+        .cta-section p { color:${s.textMuted}; margin-bottom:32px; font-size:1.1rem; }
+        footer { text-align:center; padding:40px 0; border-top:1px solid ${isDark?'#334155':'#e2e8f0'}; color:${s.textMuted}; font-size:0.85rem; }
+        @media(max-width:600px) { .hero { padding:60px 0 40px; } .hero h1 { font-size:2rem; } }
+    </style>
+</head>
+<body>
+    <nav style="padding:20px 0;border-bottom:1px solid ${isDark?'#334155':'#e2e8f0'}">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:1.3rem">${name}</strong>
+            <a href="#" class="btn" style="padding:10px 24px;font-size:0.9rem">${cta}</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>${desc}</h1>
+            <p>Built for ${audience}. ${features[0] ? features[0] + '.' : ''} ${features[1] ? features[1] + '.' : ''} Start today.</p>
+            <a href="#" class="btn">${cta} →</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="features">${featureCards}</div>
+        </div>
+    </section>
+
+    <section class="social-proof">
+        <div class="container">
+            <h2>Loved by Teams Everywhere</h2>
+            <div class="testimonials">${testimonialCards}</div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <h2>Simple Pricing</h2>
+            <p style="color:${s.textMuted}">No hidden fees. Cancel anytime.</p>
+            <div class="price-tag">${pricing}</div>
+            <a href="#" class="btn">${cta}</a>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Workflow?</h2>
+            <p>Join thousands of teams already using ${name}.</p>
+            <a href="#" class="btn" style="font-size:1.2rem;padding:18px 48px">${cta} →</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© ${new Date().getFullYear()} ${name}. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>`;
+    }
+
+    function showPreview() {
+        const frame = document.getElementById('previewFrame');
+        frame.style.display = 'block';
+        document.getElementById('codeBlock').classList.remove('active');
+        frame.srcdoc = generatedHTML;
+    }
+
+    function showCode() {
+        document.getElementById('previewFrame').style.display = 'none';
+        const block = document.getElementById('codeBlock');
+        block.classList.add('active');
+        document.getElementById('codeContent').textContent = generatedHTML;
+    }
+
+    function copyCode() {
+        navigator.clipboard.writeText(generatedHTML).then(() => {
+            alert('✅ HTML copied to clipboard!');
+        });
+    }
+
+    function downloadHTML() {
+        const name = document.getElementById('productName').value.trim() || 'landing-page';
+        const blob = new Blob([generatedHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${name.toLowerCase().replace(/\s+/g, '-')}-landing-page.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+    </script>
+</body>
+</html>
